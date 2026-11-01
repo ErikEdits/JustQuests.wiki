@@ -1,0 +1,1 @@
+[Modrinth](https://modrinth.com/mod/justquests) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/justquests) · [Discord](https://discord.gg/cMTGE9QCja) · [Issues](https://github.com/ErikEdits/JustQuests/issues)
