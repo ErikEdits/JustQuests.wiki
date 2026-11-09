@@ -20,12 +20,14 @@ A lightweight quest book for **NeoForge, Fabric and Forge**, and a plugin for **
 | Limit commands or quests with LuckPerms | [Permissions](Permissions) |
 | Make quests for Create's machines | [Create Addon](Create-Addon) |
 | Add your own goal types from another mod | [Writing an Addon](Writing-an-Addon) |
+| Change the look and sounds with a resource pack | [Resource Packs](Resource-Packs) |
 | Fix a quest that doesn't work | [Troubleshooting](Troubleshooting) |
 
 ## What you get
 
 - **A quest book** on the **J** key, with progress bars, categories, search and rewards to claim. The plugin shows it as a chest menu, so players need no mod.
-- **A quest tracker** in a corner of the screen, on and off with **H**.
+- **A quest tracker** in a corner of the screen, on and off with **H**, and popups for finished and new quests.
+- **Resource packs** can change the look, the font and the sounds of all of it.
 - **25 built-in quests** to play right away, which server owners can hide.
 - **A new board of generated quests** every 12 hours, which also uses content from supported mods.
 - **Your own quests** with chains, repeatable quests, alternatives, team quests and reward choices.

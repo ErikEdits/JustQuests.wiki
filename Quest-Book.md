@@ -1,5 +1,7 @@
 # Quest Book
 
+The look of the book, the tracker and the popups can be changed with a resource pack, see [Resource Packs](Resource-Packs).
+
 The quest book is part of the mod on Minecraft 1.20.1 and newer. On 1.18 and 1.19 you use the [commands](Commands) instead. On a plugin server the book is a chest menu, see [Server Plugin](Server-Plugin).
 
 | Key | What it does |
@@ -31,6 +33,11 @@ When a finished quest unlocks other quests, they are accepted for you at once, a
 - From 15 quests on, a search field appears. It also finds quests in folded groups.
 - The book has a stats page.
 - A second click on the selected quest goes back to the start page.
+- A locked quest lists the quests it still needs. Click one to jump to it: the book turns to its page, opens its group and clears the search if needed.
+
+## Popups
+
+When you complete a quest, a small notice appears in a corner of the screen. If the reward still waits, it tells you which key opens the book. Another notice shows when a new quest unlocks. Turn them off with the **Show popups** box on the book's start page.
 
 ## The quest tracker
 
@@ -50,5 +57,6 @@ Your settings for the book and the tracker are in `config/justquests-client.json
 | `hudMax` | How many quests the tracker shows (1 – 5) |
 | `byStatus` | Group the list by status instead of by category |
 | `hideCompleted` | Hide finished quests |
+| `popups` | Show the popups |
 | `pinned` | Your pinned quests |
 | `folded` | Your folded groups |

@@ -4,6 +4,7 @@
 - [Installation](Installation)
 - [Quest Book](Quest-Book)
 - [Commands](Commands)
+- [Resource Packs](Resource-Packs)
 
 **Writing quests**
 - [Writing Quests](Writing-Quests)

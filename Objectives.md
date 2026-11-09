@@ -20,7 +20,7 @@ An objective is one goal of a quest. A quest lists them under `objectives`.
 | `justquests:breed_animal` | `entity`, `count` | breeds the animal |
 | `justquests:reach_level` | `level` | reaches the XP level |
 | `justquests:reach_location` | `x`, `y`, `z`, `radius` (default 4), `dimension` (optional) | stands at the spot |
-| `justquests:visit_dimension` | `dimension` | enters the dimension (vanilla or modded) |
+| `justquests:visit_dimension` | `dimension` | enters the dimension (vanilla or modded). A modded dimension shows a name made from its id, "stellaris:moon" becomes "Moon"; a [resource pack](Resource-Packs#texts) can set `justquests.dimension.stellaris.moon` |
 | `justquests:gain_advancement` | `advancement` | earns the advancement |
 
 The [Create Addon](Create-Addon) adds 14 more types for Create's machines.

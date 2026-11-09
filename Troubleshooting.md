@@ -45,6 +45,14 @@ More in [Create Addon](Create-Addon).
 
 Finished quests wait until you claim them. Click **Claim** in the book, use the chat button, or run `/quest claim`. To pay rewards out at once, set `"claimRewards": false` in [Settings](Settings).
 
+## My resource pack doesn't change the book
+
+- Is the pack turned on, and is it **above** other packs that change JustQuests?
+- Is everything in `assets/justquests/`, with lowercase names and the folders from [Resource Packs](Resource-Packs)?
+- Is a custom icon named after the **ID** (`icons/categories/technology.png`), not the shown name?
+- Does a `settings.json` have a typo? The log then says `Could not read justquests:textures/gui/.../settings.json`.
+- After changing files, press **F3 + T** to reload the packs.
+
 ## Which jar do I need?
 
 The file name says it: `JustQuests-<loader>-<minecraft version>-<version>.jar`. Pick your exact Minecraft version. See [Installation](Installation).
