@@ -26,7 +26,7 @@ A command can't change a key that is set there. `/quest mainquests` and `/quest 
 | `completionSound` | `true` | Sound on completion |
 | `completionToast` | `true` | Action-bar message on completion |
 | `claimRewards` | `true` | Finished quests wait until the player claims the rewards. `false` pays them out at once. |
-| `autoAccept` | `true` | A quest is accepted by itself once the quests it requires are done. Each player can change it with `/quest autoaccept`. |
+| `autoAccept` | `true` | A quest is accepted by itself once the quests it requires are done, and on a player's first join every quest that is open from the start (not one with `"auto_accept": false`). Each player can change it with `/quest autoaccept`. |
 | `discordWelcome` | `true` | One-time Discord invite on a player's first join |
 | `generatedQuests` | `true` | Generated quests on or off |
 | `generatedCount` | `5` | How many generated quests per board (1 – 20) |

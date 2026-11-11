@@ -83,7 +83,7 @@ Positions are in pixels from the top-left corner of the book, at the 1× size, a
   "buttons": {
     "title": [9, 7], "hint": [48, 7],
     "action": [137, 156], "pin": [213, 156], "close": [260, 6],
-    "stats": [212, 3], "corner": [228, 3], "hud": [244, 3],
+    "popup": [196, 3], "stats": [212, 3], "corner": [228, 3], "hud": [244, 3],
     "sort": [7, 22], "filter": [25, 22], "search": [44, 23],
     "page_prev": [8, 164], "page_next": [108, 164]
   },
@@ -101,7 +101,7 @@ Positions are in pixels from the top-left corner of the book, at the 1× size, a
 |---|---|
 | `list` | Where the quest list starts, the size of a row and how many rows a page has |
 | `page` | The quest page on the right; it scrolls above `bottom` |
-| `buttons` | Each button's top-left corner. `title` and `hint` are the book's title and the hint text next to it |
+| `buttons` | Each button's top-left corner. `title` and `hint` are the book's title and the hint text next to it. Without its own place, `popup` sits 16 pixels left of `stats` |
 | `colors` | `title`: quest titles. `text`: normal text. `muted`: grey text. `heading`: "Objectives", "Rewards". `link`: required quests. `done`: finished goals. `warning`: "progress resets on death". `group` / `group_count`: a group header's name and count |
 | `background.blur` | The game's normal background behind the book (blurred from 1.20.5, darkened before). `false` turns it off |
 | `background.mode` | A layer on top: `none`, `color` (uses `background.color`), `stretch` (`background.png` over the whole screen) or `tile` (`background.png` repeated at its own size) |
@@ -119,6 +119,7 @@ The name is `buttons/<button>_<state>.png`:
 | `close` | `normal`, `hover` | 11×11 |
 | `stats`, `hud` | `normal`, `hover`, `on` | 14×14 |
 | `corner_top_left`, `corner_top_right`, `corner_bottom_left`, `corner_bottom_right` | `normal`, `hover` | 14×14 |
+| `popup` (place the popups, from 0.5.1) | `normal`, `hover` | 14×14 |
 | `sort` | `normal`, `hover` | 16×16 |
 | `filter` | `normal`, `hover`, `on` | 16×16 |
 | `page_prev`, `page_next` | `normal`, `hover`, `disabled` | 12×12 |
@@ -186,6 +187,8 @@ Small notices for a completed quest (`popup/quest_done.png`: icon, title and "Qu
 ```
 
 `corner` can be `top_left`, `top_right`, `bottom_left`, `bottom_right`, `top_center` or `bottom_center`.
+
+`corner` and `offset` are the default place. A player can put the popups anywhere with the popup button in the quest book (from 0.5.1), and with a minimap mod installed, popups in the map's corner (`top_right` for JourneyMap, FTB Chunks and VoxelMap, `top_left` for Xaero's Minimap and Map Atlases) move down below the map. The tracker does the same.
 
 ## Sounds
 

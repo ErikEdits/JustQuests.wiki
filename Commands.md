@@ -9,7 +9,7 @@
 | `/quest accept <id>` | Start a quest |
 | `/quest accept all` | Start every quest you can take now, except team quests and generated quests |
 | `/quest abandon <id>` | Drop a quest |
-| `/quest autoaccept [on\|off]` | Whether quests start by themselves once they unlock (on by default) |
+| `/quest autoaccept [on\|off]` | Whether quests start by themselves once they unlock (on by default). Turning it on also takes the quests that are open already |
 | `/quest progress` | Your active quests and how far along you are |
 | `/quest claim [id]` | Take the rewards of a finished quest. Without an id: all waiting rewards. |
 | `/quest stats` | Your stats |

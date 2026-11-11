@@ -66,6 +66,7 @@ A key without a namespace gets `justquests:`, so this quest is `justquests:sharp
 | `permission` | none | Only players with this node see and take the quest, see [Permissions](Permissions) |
 | `team` | `false` | A quest for a whole team, see [Team Quests](Team-Quests) |
 | `reset_on_death` | `false` | The progress goes back to zero when the player dies |
+| `auto_accept` | `true` | `false`: the quest is never accepted by itself (auto-accept); the player takes it with its Accept button |
 
 ## Languages
 
@@ -102,7 +103,7 @@ A resource pack can translate a category with the key `justquests.category.minin
 
 With `"requires_min": 1`, one of the two is enough. The book then says "Needs 1 of 2 quests".
 
-Once a quest unlocks, it starts by itself for the player, unless they turned that off with `/quest autoaccept off`. Server owners set the default with `autoAccept` in [Settings](Settings).
+Once a quest unlocks, it starts by itself for the player, unless they turned that off with `/quest autoaccept off`. On a player's first join, every quest that is open from the start is accepted the same way. Server owners set the default with `autoAccept` in [Settings](Settings). A quest with `"auto_accept": false` never starts by itself: the chat offers its Accept button instead, which suits a quest the player should choose on purpose, like a hard challenge.
 
 ## Repeatable quests
 
