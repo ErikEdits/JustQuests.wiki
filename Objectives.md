@@ -8,10 +8,12 @@ An objective is one goal of a quest. A quest lists them under `objectives`.
 |---|---|---|
 | `justquests:collect_item` | `item`, `count` | picks the item up (mining, harvest, mob drops) |
 | `justquests:have_item` | `item`, `count` | has that many in the inventory at once, wherever they came from |
-| `justquests:craft_item` | `item`, `count` | crafts it (crafting table, inventory or stonecutter) |
+| `justquests:craft_item` | `item`, `count` | crafts it (crafting table, inventory, stonecutter, smithing table, loom or cartography table) |
 | `justquests:smelt_item` | `item`, `count` | takes it out of a furnace |
 | `justquests:consume_item` | `item`, `count` | eats or drinks it |
-| `justquests:enchant_item` | `item` (optional), `count` | enchants an item at an enchanting table |
+| `justquests:enchant_item` | `item` (optional), `count`, `via` (optional) | enchants an item at an enchanting table; with `via` also at an anvil, see [below](#anvil-and-grindstone) |
+| `justquests:anvil_item` | `item` (optional), `with` (optional), `count` | takes a result out of an anvil: enchanting with a book, combining, repairing or renaming |
+| `justquests:grindstone_item` | `item` (optional), `disenchant` (optional), `count` | takes a result out of a grindstone |
 | `justquests:use_item` | `item`, `count` | uses it and it does something (throw, place, apply, mine...) |
 | `justquests:mine_block` | `block`, `count` | breaks the block |
 | `justquests:place_block` | `block`, `count` | places the block |
@@ -49,6 +51,38 @@ The [Create Addon](Create-Addon) adds 14 more types for Create's machines.
 - `name` is a name given in an anvil.
 - Filters are most useful for `consume_item`, `enchant_item` and `craft_item`, because they are checked on the item the event is about.
 - `use_item` counts per item type and ignores filters.
+
+## Anvil and grindstone
+
+*Since 0.5.2, in the mod and the plugin.*
+
+`anvil_item` counts every result a player takes out of an anvil. Two optional fields narrow it down:
+
+- `item` checks what comes out. With [filters](#filters) it can ask for enchantments.
+- `with` checks what lay in the right slot, such as `minecraft:enchanted_book`.
+
+This quest needs a book of Sharpness III on a diamond axe:
+
+```json
+{ "type": "justquests:anvil_item", "count": 1, "with": "minecraft:enchanted_book",
+  "item": { "id": "minecraft:diamond_axe", "enchantments": { "minecraft:sharpness": 3 } } }
+```
+
+The quest book reads "Combine Diamond Axe (Sharpness III) with Enchanted Book".
+
+`enchant_item` can set `via`:
+
+| `via` | Counts |
+|---|---|
+| `table` (default) | enchanting at an enchanting table, as before 0.5.2 |
+| `anvil` | an anvil result that has a new enchantment, or a higher level of one, than the item put in |
+| `any` | both |
+
+`grindstone_item` counts every result taken out of a grindstone. `item` checks what comes out, and `"disenchant": true` counts only when enchantments came off:
+
+```json
+{ "type": "justquests:grindstone_item", "item": "minecraft:diamond_sword", "disenchant": true, "count": 1 }
+```
 
 ## Items from machines: `have_item`
 

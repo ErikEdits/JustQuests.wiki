@@ -24,6 +24,7 @@
 | An item filter on `use_item` | `use_item` counts per item type and ignores filters. |
 | A filter on `collect_item` with an anvil name | Filters are checked on the item the event is about. They work best with `consume_item`, `enchant_item` and `craft_item`. |
 | Items were already in the inventory | Only `have_item` counts those. |
+| `enchant_item`, and the item was enchanted at an anvil | By default `enchant_item` counts the enchanting table only. Add `"via": "anvil"` or `"via": "any"`, or use `anvil_item`. |
 | The quest was not accepted | Goals only count for active quests. Check with `/quest progress`. |
 
 ## A Create goal doesn't count
