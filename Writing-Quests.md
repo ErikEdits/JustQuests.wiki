@@ -62,11 +62,26 @@ A key without a namespace gets `justquests:`, so this quest is `justquests:sharp
 | `requires_min` | all of them | Only this many of `requires` must be done, for example any 12 of 16 |
 | `repeatable` | `false` | The quest can be done again |
 | `cooldown_hours` | none | How long a repeatable quest waits before it can be taken again |
-| `icon` | from the first goal | An item id for the quest book |
+| `icon` | from the first goal | An item for the quest book: an id, or one with properties, see [Icons](#icons) |
 | `permission` | none | Only players with this node see and take the quest, see [Permissions](Permissions) |
 | `team` | `false` | A quest for a whole team, see [Team Quests](Team-Quests) |
 | `reset_on_death` | `false` | The progress goes back to zero when the player dies |
 | `auto_accept` | `true` | `false`: the quest is never accepted by itself (auto-accept); the player takes it with its Accept button |
+
+## Icons
+
+`icon` is usually an item id. Some items only get their look from a property: a potion from its
+effect, or Automobility's front attachments and automobiles from their parts. For those, `icon`
+can carry the properties the way `/give` writes them *(since 0.5.3)*:
+
+```json
+"icon": "minecraft:potion[minecraft:potion_contents={potion:'minecraft:swiftness'}]"
+```
+
+- Before Minecraft 1.20.5 the properties are NBT, as in `/give` there: `"minecraft:potion{Potion:'minecraft:swiftness'}"`.
+- To find an item's properties, hold it and run `/data get entity @s SelectedItem`.
+- An item that the creative inventory only lists as variants, never plain, is shown as its first variant, even without properties.
+- The server plugin shows the plain item in its chest menus.
 
 ## Languages
 

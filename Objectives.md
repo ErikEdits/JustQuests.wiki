@@ -68,7 +68,7 @@ This quest needs a book of Sharpness III on a diamond axe:
   "item": { "id": "minecraft:diamond_axe", "enchantments": { "minecraft:sharpness": 3 } } }
 ```
 
-The quest book reads "Combine Diamond Axe (Sharpness III) with Enchanted Book".
+The quest book reads "Combine Diamond Axe with Enchanted Book (Sharpness III)": the enchantments go behind the item that brings them.
 
 `enchant_item` can set `via`:
 
