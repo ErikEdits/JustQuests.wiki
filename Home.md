@@ -22,6 +22,7 @@ A lightweight quest book for **NeoForge, Fabric and Forge**, and a plugin for **
 | Add your own goal types from another mod | [Writing an Addon](Writing-an-Addon) |
 | Change the look and sounds with a resource pack | [Resource Packs](Resource-Packs) |
 | Fix a quest that doesn't work | [Troubleshooting](Troubleshooting) |
+| See what's coming next | [Roadmap](Roadmap) |
 
 ## What you get
 

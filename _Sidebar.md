@@ -24,5 +24,6 @@
 
 **Help**
 - [Troubleshooting](Troubleshooting)
+- [Roadmap](Roadmap)
 - [Discord](https://discord.gg/cMTGE9QCja)
 - [Report a bug](https://github.com/ErikEdits/JustQuests/issues)
