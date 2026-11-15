@@ -15,7 +15,7 @@ JustQuests also comes as a plugin for Spigot, Paper and Purpur. Players join wit
 
 ## What is the same as the mod
 
-The 25 built-in quests, the quest format, all objective and reward types, claiming and reward choices, prerequisites, repeatable quests, team quests, the commands, the permission nodes and the five languages. Datapack quests in the world's `datapacks` folder work unchanged.
+The 25 built-in quests, the quest format, all objective and reward types (except the Farmer's Delight goals, which need the mod), claiming and reward choices, prerequisites, repeatable quests, team quests, the commands, the permission nodes and the five languages. Datapack quests in the world's `datapacks` folder work unchanged.
 
 ## What is different
 
@@ -84,7 +84,7 @@ In `plugins/JustQuests/`:
 |---|---|
 | `config.yml` | The settings, with the same names as the mod's `settings.json`, plus the quest book and boss bar options |
 | `custom-quests.json` | Your own quests in the mod's format. Reloads by itself when saved. |
-| `quests/` | Your own quests, one per file. `quests/my_quest.json` becomes `justquests:my_quest`. In a sub-folder, the folder is the category. |
+| `quests/` | More quest files, any names, sub-folders too. A file that is one quest gets its path as id (`quests/mining/iron.json` becomes `justquests:mining/iron`, the folder is the category); any other file holds many quests like `custom-quests.json`. See [Writing Quests](Writing-Quests#the-quests-folder). |
 | `players/<uuid>.json` | Each player's progress |
 | `generator/` | The generator's state: board, personal and weekly quests, server goal |
 

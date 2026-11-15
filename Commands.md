@@ -12,6 +12,7 @@
 | `/quest autoaccept [on\|off]` | Whether quests start by themselves once they unlock (on by default). Turning it on also takes the quests that are open already |
 | `/quest progress` | Your active quests and how far along you are |
 | `/quest claim [id]` | Take the rewards of a finished quest. Without an id: all waiting rewards. |
+| `/quest submit [id]` | Hand in the items of delivery goals (`submit_item`, 0.6.0). Without an id: every quest that can take some. The quest book and `/quest progress` have a Hand in link for it. |
 | `/quest stats` | Your stats |
 | `/quest leaderboard` | The server's top 10 |
 | `/quest team` | Your team, see [Team Quests](Team-Quests) |

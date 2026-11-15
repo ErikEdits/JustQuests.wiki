@@ -12,19 +12,24 @@ What is being worked on right now and what comes after. Nothing here has a date 
 - Resource packs: animated tiles and frames, more colours to change, tracker and popup fixes.
 - The tracker never covers more than part of the screen. Quests that don't fit are counted in a "+N more quests" line.
 
-### New goals
+### New goals (done)
+All of them work in the mod and the plugin. How to write them: [Objectives](Objectives).
+
 | Goal | What counts |
 |---|---|
 | `submit_item` | Handing items in from the quest book (they are taken from the inventory) |
 | `fish_item` | Fishing up fish, treasure or junk |
 | `trade_villager` | Trading with villagers |
 | `brew_potion` | Brewing potions |
-| Statistic goals | Play time, distance walked, flown or swum, jumps and other statistics |
+| `stat` | Play time, distance walked, flown or swum, jumps and other statistics |
 | `interact_entity` | Riding, shearing, talking to or naming a mob |
 | `use_block` | Ringing a bell, opening a chest, sleeping in a bed and more |
-| `find_structure` | Finding a structure (village, monument, stronghold, also from mods) or entering a biome |
+| `find_structure` | Finding a structure (village, monument, stronghold, also from mods) |
+| `find_biome` | Entering a biome (an id or a tag) |
 
-### Farmer's Delight built in
+**More quest files (done):** `<world>/justquests/quests/` (on the plugin `plugins/JustQuests/quests/`) takes as many files as you like, with any names and in sub-folders. See [Writing Quests](Writing-Quests#the-quests-folder).
+
+### Farmer's Delight built in (done)
 No addon needed: it switches on by itself when [Farmer's Delight](https://modrinth.com/mod/farmers-delight) (or Farmer's Delight Refabricated on Fabric) is installed.
 - `cut_item`: cutting on the cutting board, optionally with a certain tool.
 - `cook_item`: cooking in the cooking pot, the skillet or on the stove, and servings taken from a feast.
@@ -37,7 +42,7 @@ No addon needed: it switches on by itself when [Farmer's Delight](https://modrin
 - **Secret quests** stay hidden until they are unlocked.
 - **Conditions:** a quest can count only at night, in the rain, in a biome or dimension, or with an item in hand.
 - **Chapter rewards** for finishing every quest of a category.
-- **Badges** for milestones. If you want, you can link your Minecraft name to the [JustQuests Discord](https://discord.gg/cMTGE9QCja) and get your badges there as roles (opt-in, only when you link it yourself).
+- **Badges** for milestones (done). If you want, you can link your Minecraft name to the [JustQuests Discord](https://discord.gg/cMTGE9QCja) and get your badges there as roles (opt-in, only when you link it yourself).
 
 ### Playing together
 - **Community goals** that the whole server works on together.
@@ -51,8 +56,8 @@ No addon needed: it switches on by itself when [Farmer's Delight](https://modrin
 
 ### Generated quests
 - Quest chains with a little story.
-- Quests that fit how far you are in the game.
-- Quests to explore biomes and structures.
+- Quests that fit how far you are in the game (done).
+- Quests to explore biomes and structures, deliveries, fishing, trading and brewing (done).
 
 ### Integrations and servers
 - **JEI, REI and EMI:** items show which quest needs them, and the quest book links to the recipe.

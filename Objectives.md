@@ -24,6 +24,18 @@ An objective is one goal of a quest. A quest lists them under `objectives`.
 | `justquests:reach_location` | `x`, `y`, `z`, `radius` (default 4), `dimension` (optional) | stands at the spot |
 | `justquests:visit_dimension` | `dimension` | enters the dimension (vanilla or modded). A modded dimension shows a name made from its id, "stellaris:moon" becomes "Moon"; a [resource pack](Resource-Packs#texts) can set `justquests.dimension.stellaris.moon` |
 | `justquests:gain_advancement` | `advancement` | earns the advancement |
+| `justquests:submit_item` | `item`, `count` | hands the items in: they are taken from the inventory, see [below](#deliveries-submit_item) (0.6.0) |
+| `justquests:fish_item` | `item` (optional), `count` | reels the item in with a fishing rod (0.6.0) |
+| `justquests:trade_villager` | `item` (optional), `profession` (optional), `count` | trades with a villager or a wandering trader, see [below](#trading-brewing-and-fishing) (0.6.0) |
+| `justquests:brew_potion` | `potion` (optional), `item` (optional), `count` | takes a brewed potion out of a brewing stand (0.6.0) |
+| `justquests:stat` | `stat`, `count` | raises a statistic of the game's statistics screen, see [below](#statistics-stat) (0.6.0) |
+| `justquests:interact_entity` | `entity`, `item` (optional), `count` | right-clicks the mob, with `item` in the hand: milking, shearing, name tags... (0.6.0) |
+| `justquests:use_block` | `block`, `item` (optional), `count` | right-clicks the block: a crafting table, a bell, a button... (0.6.0) |
+| `justquests:find_structure` | `structure`, `count` (default 1) | stands in the structure, see [below](#places-find_structure-and-find_biome) (0.6.0) |
+| `justquests:find_biome` | `biome`, `count` (default 1) | stands in the biome (0.6.0) |
+| `justquests:cut_item` | `item` (optional), `tool` (optional), `count` | cuts the item on a Farmer's Delight cutting board, see [below](#farmers-delight) (0.6.0) |
+| `justquests:cook_item` | `item` (optional), `via` (optional), `count` | cooks a Farmer's Delight meal (0.6.0) |
+| `justquests:rich_soil` | `count` (default 1) | lets organic compost they placed turn into rich soil (Farmer's Delight, 0.6.0) |
 
 The [Create Addon](Create-Addon) adds 14 more types for Create's machines.
 
@@ -84,6 +96,83 @@ The quest book reads "Combine Diamond Axe with Enchanted Book (Sharpness III)": 
 { "type": "justquests:grindstone_item", "item": "minecraft:diamond_sword", "disenchant": true, "count": 1 }
 ```
 
+## Deliveries: `submit_item`
+
+*Since 0.6.0, in the mod and the plugin.*
+
+The items are only taken when the player hands them in:
+
+- with the **Hand in** link in the quest book,
+- with the **[Hand in]** link in `/quest progress`,
+- or with `/quest submit [id]` (without an id: every quest that can take some).
+
+Only as many as the goal still needs are taken, and partial deliveries add up. [Filters](#filters) work, so a quest can ask for a named or enchanted item.
+
+```json
+{ "type": "justquests:submit_item", "item": "minecraft:wheat", "count": 16 }
+```
+
+## Trading, brewing and fishing
+
+*Since 0.6.0, in the mod and the plugin.*
+
+- `trade_villager` takes a `profession` such as `minecraft:farmer` or `minecraft:librarian`, or `minecraft:wandering_trader` for the wandering trader. With `item`, the items bought count ("buy 12 bread"); without it, the trades ("trade 3 times with a farmer").
+- `brew_potion` counts potions taken out of a brewing stand. `potion` is a potion id: `minecraft:swiftness` also counts the long and the strong swiftness. `item` can ask for splash or lingering potions.
+- `fish_item` counts what the fishing rod reels in: fish, treasure and junk.
+
+```json
+{ "type": "justquests:trade_villager", "profession": "minecraft:farmer", "item": "minecraft:bread", "count": 12 }
+{ "type": "justquests:brew_potion", "potion": "minecraft:swiftness", "count": 3 }
+{ "type": "justquests:fish_item", "item": "minecraft:cod", "count": 5 }
+```
+
+## Statistics: `stat`
+
+*Since 0.6.0, in the mod and the plugin.*
+
+Any id from the "General" list of the statistics screen works: `minecraft:jump`, `minecraft:walk_one_cm`, `minecraft:play_time`, `minecraft:sleep_in_bed`, `minecraft:animals_bred` and so on.
+
+- Distances (`..._one_cm`) count in blocks, and times in minutes.
+- Only what happens after the quest was taken counts.
+
+```json
+{ "type": "justquests:stat", "stat": "minecraft:walk_one_cm", "count": 500 }
+{ "type": "justquests:stat", "stat": "minecraft:play_time", "count": 60 }
+```
+
+## Places: `find_structure` and `find_biome`
+
+*Since 0.6.0, in the mod and the plugin.*
+
+Both take an id or a tag and count the moment the player is there. With a `count` above 1, every structure or biome counts once:
+
+```json
+{ "type": "justquests:find_structure", "structure": "#minecraft:village" }
+{ "type": "justquests:find_biome", "biome": "#minecraft:is_overworld", "count": 5 }
+```
+
+The second one needs five different overworld biomes.
+
+## Farmer's Delight
+
+*Since 0.6.0, in the mod (not in the plugin).*
+
+These goals switch on by themselves when Farmer's Delight is installed (Farmer's Delight Refabricated on Fabric). Without it, quests that use them still load but never count.
+
+```json
+{ "type": "justquests:cut_item", "item": "farmersdelight:cabbage", "tool": "farmersdelight:iron_knife", "count": 10 }
+{ "type": "justquests:cook_item", "item": "farmersdelight:beef_stew", "via": "cooking_pot", "count": 4 }
+{ "type": "justquests:rich_soil", "count": 3 }
+```
+
+| Goal | What counts |
+|---|---|
+| `cut_item` | Items cut on a cutting board. `item` (what is cut) and `tool` (knife, axe, shears...) are optional. |
+| `cook_item` | Meals. `via` can limit it to `cooking_pot` (taken out of the pot's window or served into a bowl), `skillet` (placed or in the hand), `stove` or `feast` (a serving taken from a feast). Whoever put the food on a stove or skillet gets the credit when it's done. |
+| `rich_soil` | Organic compost the player placed turning into rich soil. |
+
+What the cutting board and the cooking pot make also counts for `craft_item`.
+
 ## Items from machines: `have_item`
 
 `collect_item` only counts items picked up from the ground. Machines of other mods work without a player, so their items never count for it.
@@ -123,7 +212,7 @@ The quest book, the tracker and `/quest progress` show "- or -" between the alte
 
 ## Every kind once: `distinct`
 
-With `"distinct": true`, an objective with `item`, `block` or `entity` counts each kind only once. This one needs 10 different foods, and the goal reads "(all different)":
+With `"distinct": true`, an objective with `item`, `block` or `entity` counts each kind only once. Since 0.6.0 this works for `fish_item`, `trade_villager`, `brew_potion`, `interact_entity`, `use_block` and the Farmer's Delight goals too. This one needs 10 different foods, and the goal reads "(all different)":
 
 ```json
 { "type": "justquests:consume_item", "item": "#c:foods", "count": 10, "distinct": true }

@@ -1,13 +1,14 @@
 # Writing Quests
 
-You can put quests in two places. Both use the same format.
+You can put quests in three places. All use the same format.
 
 | Where | Good for | How it updates |
 |---|---|---|
 | `<world>/justquests/custom-quests.json` | Quests for one world or server | Reloads by itself when you save the file |
+| `<world>/justquests/quests/` (0.6.0): any number of files, any names, sub-folders too | Big quest lines split into many files | Reloads by itself when you save a file |
 | A datapack: `data/<namespace>/justquests/quests/<id>.json` | Modpacks and sharing | Run `/reload` |
 
-On the plugin, the file is `plugins/JustQuests/custom-quests.json`, and `plugins/JustQuests/quests/` takes one file per quest. See [Server Plugin](Server-Plugin).
+On the plugin, the file is `plugins/JustQuests/custom-quests.json`, and the folder is `plugins/JustQuests/quests/`. See [Server Plugin](Server-Plugin).
 
 `custom-quests.json` is created on the first start, with explained examples inside. Their keys start with `_`, so they don't show up as quests. To use one, copy it and remove the `_`.
 
@@ -100,6 +101,17 @@ A quest in `data/<namespace>/justquests/quests/mining/iron.json` has the id `<na
 The same works for keys like `"mining/iron"` in `custom-quests.json`, and for sub-folders of the plugin's `quests/` folder.
 
 A resource pack can translate a category with the key `justquests.category.mining`.
+
+## The quests folder
+
+*Since 0.6.0, in the mod and the plugin.*
+
+Next to `custom-quests.json`, the folder `<world>/justquests/quests/` (on the plugin `plugins/JustQuests/quests/`) takes as many `.json` files as you like. They can have any names and sit in sub-folders, so a big quest line doesn't have to live in one file.
+
+- A file with `objectives` at the top is **one quest**. Its path is its id: `quests/mining/iron.json` is `justquests:mining/iron`, with "mining" as its category.
+- Any other file holds **many quests**, keyed by id, exactly like `custom-quests.json`.
+- Every file reloads by itself when it changes.
+- When the same id is in two files, the server log says which one wins.
 
 ## Chains
 
