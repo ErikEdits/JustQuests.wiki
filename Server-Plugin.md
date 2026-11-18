@@ -1,6 +1,6 @@
 # Server Plugin
 
-JustQuests also comes as a plugin for Bukkit, Spigot, Paper, Purpur, Leaf and Leaves. Players join with a normal vanilla client and install nothing.
+JustQuests also comes as a plugin for Bukkit, Spigot, Paper, Purpur, Leaf, Leaves and Folia. Players join with a normal vanilla client and install nothing.
 
 ## Installation
 
@@ -14,6 +14,7 @@ Since 0.6.1 there is one jar for each kind of server and range of versions: `Jus
 | Purpur | `purpur` |
 | Leaf | `leaf` |
 | Leaves | `leaves` |
+| Folia | `folia` (runs on Folia's region threads) |
 
 | Server version | `<range>` | Java |
 |---|---|---|
