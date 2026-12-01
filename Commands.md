@@ -22,6 +22,9 @@
 | `/quest team leave` | Leave your team |
 | `/quest team kick <name>` | Remove a member |
 | `/quest discord` | The community Discord invite |
+| `/quest discord link <code>` | Link your badges to a Discord: the JustQuests Discord, or with a `P-` code the pack's own Discord, see [Discord Roles](Discord-Roles) |
+| `/quest discord unlink` | Remove your links |
+| `/quest discord status` | Your links |
 
 Quest ids look like `justquests:mining/iron`. Tab completion suggests them.
 
@@ -44,6 +47,7 @@ These need permission level 2, or the node from [Permissions](Permissions).
 | `/quest admin reset <player> [id]` | Reset a player's progress, or only one quest |
 | `/quest admin complete <player> <id>` | Finish a quest for a player |
 | `/quest test` | Self-test, which writes `justquests-diagnostics.log` |
+| `/quest discord setup <token\|off>` | Connect this pack or server to the JustQuests bot on its own Discord, also from the console (from 0.6.2), see [Discord Roles](Discord-Roles) |
 
 ## Only on the plugin
 

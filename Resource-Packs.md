@@ -4,6 +4,8 @@ From JustQuests 0.5.0, a resource pack can change almost everything you see of J
 
 A JustQuests pack is a normal resource pack. It goes into `.minecraft/resourcepacks/`, and everything lives in `assets/justquests/`. The [example pack](https://github.com/ErikEdits/JustQuests/tree/main/docs/example-resourcepack) uses every feature once.
 
+**Ready to use:** the [JustQuests Christmas pack](https://github.com/ErikEdits/JustQuests/tree/main/JustQuests-Christmas-pack) gives the quest book, the tracker and the popups a Christmas look.
+
 ## Rules
 
 - **Names:** folder and file names use only lowercase letters, numbers, `_`, `-` and `.`.

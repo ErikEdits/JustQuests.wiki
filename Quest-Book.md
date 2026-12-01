@@ -34,6 +34,7 @@ When a finished quest unlocks other quests, they are accepted for you at once, a
 - The book has a stats page.
 - A second click on the selected quest goes back to the start page.
 - A locked quest lists the quests it still needs. Click one to jump to it: the book turns to its page, opens its group and clears the search if needed.
+- In singleplayer the book pauses the game, like the advancements screen (from 0.6.2). Turn it off with the **Pause the game in singleplayer** box on the book's start page. A world opened to LAN and a server never pause.
 
 ## Popups
 
@@ -63,6 +64,7 @@ Your settings for the book and the tracker are in `config/justquests-client.json
 | `byStatus` | Group the list by status instead of by category |
 | `hideCompleted` | Hide finished quests |
 | `popups` | Show the popups |
+| `pauseGame` | The book pauses a singleplayer game (default: on) |
 | `popupAnchor`, `popupX`, `popupY` | Where you put the popups: the screen edges (`top_right`, `bottom_center` …) and the distance from them. Empty: automatic |
 | `pinned` | Your pinned quests |
 | `folded` | Your folded groups |

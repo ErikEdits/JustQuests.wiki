@@ -68,6 +68,26 @@ A key without a namespace gets `justquests:`, so this quest is `justquests:sharp
 | `team` | `false` | A quest for a whole team, see [Team Quests](Team-Quests) |
 | `reset_on_death` | `false` | The progress goes back to zero when the player dies |
 | `auto_accept` | `true` | `false`: the quest is never accepted by itself (auto-accept); the player takes it with its Accept button |
+| `count_earlier` | `false` | `true`: what the player did before accepting counts at once (from 0.6.2), see [Counting what came before](#counting-what-came-before) |
+
+## Counting what came before
+
+Goals count from the moment a quest is accepted. With `"count_earlier": true` a quest also counts what the player did before, so "eat 10 different foods" is done at once for a player who ate them already.
+
+```json
+{
+  "title": "Gourmet",
+  "count_earlier": true,
+  "objectives": [
+    { "type": "justquests:consume_item", "item": "#c:foods", "count": 10, "distinct": true }
+  ],
+  "rewards": []
+}
+```
+
+- It works for the eat and drink goals (`consume_item`). JustQuests reads Minecraft's "Times Used" statistic: a `distinct` goal counts every food eaten before, a normal one how many were eaten.
+- A goal with a potion, enchantment or name filter starts at zero, because the statistic can't tell those apart. Team quests start at zero too.
+- For food you can also plant (carrots, potatoes, berries), Minecraft counts planting as "used" as well.
 
 ## Icons
 

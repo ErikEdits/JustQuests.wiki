@@ -17,6 +17,7 @@
 - [Generated Quests](Generated-Quests)
 - [Permissions](Permissions)
 - [Server Plugin](Server-Plugin)
+- [Discord Roles](Discord-Roles)
 
 **Addons**
 - [Create Addon](Create-Addon)
