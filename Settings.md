@@ -17,6 +17,28 @@ A key in `config/justquests.json` wins over each world's own `settings.json`. Ke
 
 A command can't change a key that is set there. `/quest mainquests` and `/quest difficulty` say so.
 
+## New fields in quest files
+
+*Since 0.6.4.* After an update JustQuests writes the fields a quest doesn't have yet into the quest files, as `null` (see [Writing Quests](Writing-Quests#new-fields-after-an-update)). The section `questFileFields` in `config/justquests.json` sets it up; it is added there by itself. On the plugin the same keys are in `config.yml`.
+
+```json
+"questFileFields": {
+  "enabled": true,
+  "quest": true,
+  "goals": false,
+  "rewards": false,
+  "skip": []
+}
+```
+
+| Key | Default | Meaning |
+|---|---|---|
+| `enabled` | `true` | Do it once after each update. `/quest fields` works either way. |
+| `quest` | `true` | The fields of the quest itself (`auto_accept`, `count_earlier`, `repeatable`, ...) |
+| `goals` | `false` | Also the fields of each goal, such as `distinct`, `group` and `label` |
+| `rewards` | `false` | Also the fields of each reward, such as `subtitle` of a title reward |
+| `skip` | `[]` | Field names never to write, e.g. `["permission", "team"]` |
+
 ## All keys
 
 | Key | Default | Meaning |

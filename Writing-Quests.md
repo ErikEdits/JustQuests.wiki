@@ -135,6 +135,25 @@ Next to `custom-quests.json`, the folder `<world>/justquests/quests/` (on the pl
 - Every file reloads by itself when it changes.
 - When the same id is in two files, the server log says which one wins.
 
+## New fields after an update
+
+*Since 0.6.4, in the mod and the plugin.*
+
+The first time a world (or the plugin) starts with a new JustQuests version, every quest in your quest files gets the fields it doesn't have yet, each as `null`:
+
+```json
+  "auto_accept": null,
+  "count_earlier": null
+```
+
+`null` means "not set": the quest works exactly as before until you put a value there. So after an update you see every new field in your own files and don't have to look them up.
+
+- **Which files:** every `.json` in the quests folders, sub-folders too: `<world>/justquests/quests/` (plugin: `plugins/JustQuests/quests/`) and `data/<namespace>/justquests/quests/` of each datapack folder in the world's `datapacks/`. Files in jars and zips and the quests of the generator are never touched.
+- **Only new lines:** the rest of the file keeps its order, spacing, line endings and comments. A file that can't be read safely is left alone; the server log names it.
+- **Backup first:** everything in the quests folder is copied to `backup/<version>_<time>/` inside it. Then each changed file is read again and must read like before, and every quest in it must still load - otherwise the file is put back. A clean backup is deleted after 3 days. These backup folders are never read as quests.
+- **Any time:** `/quest fields` (operators) does the same, for example after you added new files.
+- **Settings:** the section `questFileFields` in `config/justquests.json` (plugin: `config.yml`), see [Settings](Settings#new-fields-in-quest-files).
+
 ## Chains
 
 `requires` locks a quest until other quests are done:

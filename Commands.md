@@ -35,6 +35,7 @@ These need permission level 2, or the node from [Permissions](Permissions).
 | Command | What it does |
 |---|---|
 | `/quest reload` | Reload custom quests and `settings.json` |
+| `/quest fields` | Write the fields a quest doesn't have yet into the quest files now, as `null` (since 0.6.4, see [Writing Quests](Writing-Quests#new-fields-after-an-update)) |
 | `/quest mainquests on\|off` | Show or hide the built-in quests |
 | `/quest difficulty [easy\|normal\|hard]` | Difficulty of generated quests |
 | `/quest reroll` | A new set of generated quests now |
