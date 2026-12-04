@@ -63,3 +63,4 @@ A command can't change a key that is set there. `/quest mainquests` and `/quest 
 | `generatorDisabledProfiles` | `[]` | Mod profiles to ignore, for example `["create"]` |
 | `generatorAdaptiveBalancing` | `false` | Tune time estimates from how long quests really take |
 | `generatorStats` | `true` | Anonymous statistics in `justquests/generator_v2_stats.json` |
+| `generatorQuestChains` | `true` | A board may hold a chain of 2–3 quests, each unlocked by the one before (0.6.5) |

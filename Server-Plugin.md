@@ -39,7 +39,7 @@ The 25 built-in quests, the quest format, all objective and reward types (except
 
 ## The server generator
 
-The plugin has the [quest generator](Generated-Quests) too, built out for servers. Everything is set in the `generator:` section of `config.yml`.
+The plugin has the [quest generator](Generated-Quests) too, built out for servers. Everything is set in the `generator:` section of `config.yml`. [Quest chains](Generated-Quests#quest-chains) come on the board too; `questChains: false` turns them off.
 
 - **The board** (first come, first served) grows with the server: `baseQuests` plus one quest per `perPlayers` players who played in the last 7 days, up to `maxQuests`.
 - **Personal quests:** every player gets their own quests each day (3 by default), which only they see. They follow the player's own progress, so Nether quests only come once *they* have been to the Nether.

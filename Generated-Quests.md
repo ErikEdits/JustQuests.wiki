@@ -2,6 +2,21 @@
 
 JustQuests makes a fresh board of quests every 12 hours, at 00:00 and 12:00 by default. Each quest is sized to a sensible amount of play time and paid with a fitting reward: gather, mine, craft, hunt, enchant, throw, brew and more. Nether and End quests appear once players have been there.
 
+Since 0.6.5 the board also asks for statistics (jump, walk, swim, go by boat, glide with elytra - distances in blocks -, sleep, play note blocks, ring bells), right-clicking mobs (shear sheep, milk cows, brush armadillos, talk to villagers), using blocks (composter, honey bottles) and the anvil (repair, rename), and for newer content where the game has it (trial chambers, the crafter, bundles, the pale garden, happy ghasts).
+
+## Quest chains
+
+Now and then (0.6.5) the board holds a chain of 2 or 3 quests of one theme, such as *Lumber Saga I*, *II* and *III*:
+
+- Each part is unlocked by the one before. The parts get longer, and the last one pays half as much again.
+- The steps go forward where they can: gather, then smelt, then craft, then use.
+- The chain takes one place on the board; its later parts are locked follow-ups on top.
+- The next part is never taken by auto-accept: the chat says it is unlocked, with an Accept button.
+- With first come, first served the next part belongs to the player who finished the part before it.
+- A chain somebody started stays through up to 3 new boards and through `/quest reroll`. A chain nobody touched leaves with its board, and so does a finished one.
+
+`generatorQuestChains: false` turns them off.
+
 ## Mods it knows
 
 When these mods are installed, the board also offers quests for their content:
@@ -33,6 +48,7 @@ Set these in [Settings](Settings):
 | `generatorDisabledProfiles` | `[]` | Mod profiles to ignore, for example `["create"]` |
 | `generatorAdaptiveBalancing` | `false` | Tune time estimates from how long quests really take |
 | `generatorStats` | `true` | Anonymous statistics in `justquests/generator_v2_stats.json` |
+| `generatorQuestChains` | `true` | Quest chains on the board (see above) |
 
 ## Commands for operators
 
