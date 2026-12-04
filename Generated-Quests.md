@@ -9,7 +9,7 @@ Since 0.6.5 the board also asks for statistics (jump, walk, swim, go by boat, gl
 Now and then (0.6.5) the board holds a chain of 2 or 3 quests of one theme, such as *Lumber Saga I*, *II* and *III*:
 
 - Each part is unlocked by the one before. The parts get longer, and the last one pays half as much again.
-- The steps go forward where they can: gather, then smelt, then craft, then use.
+- The steps go forward where they can: gather, then smelt, then craft, then use. They never go back (red sandstone comes before smooth red sandstone), and the next step of the same thing, such as iron ore and then iron ingots, is picked more often.
 - The chain takes one place on the board; its later parts are locked follow-ups on top.
 - The next part is never taken by auto-accept: the chat says it is unlocked, with an Accept button.
 - With first come, first served the next part belongs to the player who finished the part before it.
