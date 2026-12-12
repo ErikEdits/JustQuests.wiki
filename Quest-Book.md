@@ -2,7 +2,7 @@
 
 The look of the book, the tracker and the popups can be changed with a resource pack, see [Resource Packs](Resource-Packs).
 
-The quest book is part of the mod on Minecraft 1.20.1 and newer. On 1.18 and 1.19 you use the [commands](Commands) instead. On a plugin server the book is a chest menu, see [Server Plugin](Server-Plugin).
+The quest book is part of the mod on every version (on 1.17 – 1.19.4 since 0.7.0; before that they had only the [commands](Commands)). On a plugin server the book is a chest menu, see [Server Plugin](Server-Plugin).
 
 | Key | What it does |
 |---|---|

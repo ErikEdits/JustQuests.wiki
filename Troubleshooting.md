@@ -38,7 +38,7 @@ More in [Create Addon](Create-Addon).
 
 ## The quest book is empty
 
-- Press **J** after joining the world. On 1.18 and 1.19 there is no book, so use `/quest list`.
+- Press **J** after joining the world. On 1.17 – 1.19.4 the book came with 0.7.0: with an older JustQuests there use `/quest list`.
 - The mod has to be on the server **and** the client.
 - Did you hide the built-in quests and turn off generated quests? Then only your own quests show. See [Settings](Settings).
 

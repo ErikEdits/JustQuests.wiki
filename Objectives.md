@@ -153,6 +153,8 @@ Both take an id or a tag and count the moment the player is there. With a `count
 
 The second one needs five different overworld biomes.
 
+**Minecraft before 1.18.2** (1.17 – 1.18.1) has no biome tags: there a `find_biome` goal with a tag never counts, a single biome does. Structures are known only by their kind there (`minecraft:village`, `minecraft:bastion_remnant`): `minecraft:village_plains` or `#minecraft:village` count for any village, and a tag that is not named after one kind never counts. The generator offers only goals that work on the version.
+
 ## Farmer's Delight
 
 *Since 0.6.0, in the mod (not in the plugin).*

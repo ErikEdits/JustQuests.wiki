@@ -5,11 +5,11 @@
 | Loader | Minecraft | Quest book |
 |---|---|---|
 | NeoForge | 1.20.4, 1.20.6, 1.21 – 1.21.11, 26.1.2, 26.2 | yes |
-| Fabric (needs [Fabric API](https://modrinth.com/mod/fabric-api)) | 1.18.2, 1.19.2, 1.19.4, 1.20.1, 1.20.4, 1.20.6, 1.21 – 1.21.11, 26.1 – 26.3 | 1.20.1 and newer |
-| Forge | 1.18.2, 1.19.2, 1.19.4, 1.20.1 | 1.20.1 |
+| Fabric (needs [Fabric API](https://modrinth.com/mod/fabric-api)) | every version from 1.17 to 1.21.11, 26.1 – 26.3 | yes |
+| Forge | every version from 1.17.1 to 1.20.1 | yes |
 | Spigot, Paper, Purpur (plugin) | 1.19 – 1.21.11, 26.1 – 26.3 | chest menu |
 
-On 1.18 and 1.19 JustQuests has no quest book and works with commands only. Quests, progress and rewards work the same.
+Since 0.7.0 every version has the quest book, the tracker and the popups. Minecraft 1.17 needs Java 16 or newer, 1.18 – 1.20.4 Java 17, 1.20.5 – 1.21.11 Java 21 and 26.x Java 25.
 
 ## Install the mod
 

@@ -234,6 +234,8 @@ The quest book, the tracker and the popups use the font `justquests:book`. By de
 
 The font in the rest of the game stays the same.
 
+The `reference` type exists from Minecraft 1.20 on. On 1.17 – 1.19.4 a font can't point at another one, so there the book's font is a copy of the game's default font, and a pack writes the providers out in full (`bitmap`, `ttf`, …). A pack that only changes the game's default font changes the book on those versions only if it also brings its own `book.json`.
+
 ## Texts
 
 Every text of JustQuests comes from `assets/justquests/lang/<language>.json`, so a pack can rename anything:
