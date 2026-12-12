@@ -85,7 +85,8 @@ Goals count from the moment a quest is accepted. With `"count_earlier": true` a 
 }
 ```
 
-- It works for the eat and drink goals (`consume_item`). JustQuests reads Minecraft's "Times Used" statistic: a `distinct` goal counts every food eaten before, a normal one how many were eaten.
+- It works for the eat and drink goals (`consume_item`), with or without `item`. JustQuests reads Minecraft's "Times Used" statistic: a `distinct` goal counts every food eaten before, a normal one how many were eaten.
+- Since 0.7.1 an addon's own goals can take part too, if the addon tells JustQuests what was done before (see [Writing an Addon](Writing-an-Addon#count_earlier-for-your-goal)).
 - A goal with a potion, enchantment or name filter starts at zero, because the statistic can't tell those apart. Team quests start at zero too.
 - For food you can also plant (carrots, potatoes, berries), Minecraft counts planting as "used" as well.
 - The quest book shows these numbers already while the quest is locked or not accepted yet, and they follow along while the player eats *(since 0.6.3)*.

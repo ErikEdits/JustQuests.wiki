@@ -55,6 +55,18 @@ They work like every other [objective](Objectives):
 - `"distinct": true` counts every kind of item only once.
 - `label` and `group` work too.
 
+## Fluids
+
+*Since addon 0.1.2.* `mix_item` and `compact_item` can count a fluid that comes out into the basin, such as chocolate or tea. Write `fluid` instead of `item`; the count is in millibuckets, so 1000 is one bucket:
+
+```json
+{ "type": "justquests_create:mix_item", "fluid": "create:chocolate", "count": 1000 }
+```
+
+- `fluid` takes an id or a fluid tag, such as `#c:milk`.
+- The quest book shows "0/1000 Mix 1000 mB of Chocolate", with the fluid's bucket as the icon.
+- A goal has either `item` or `fluid`, not both. The other machines only count items.
+
 The [example datapack](https://github.com/ErikEdits/JustQuests/tree/main/addons/create/example-datapack) has one quest for every objective.
 
 ## Who gets the progress
@@ -69,7 +81,7 @@ For crushing wheels, the owner of a wheel counts. For a press or mixer over a ba
 
 ## Good to know
 
-- Only items count, not fluids a mixer makes.
+- Before addon 0.1.2 only items counted, not fluids a mixer makes. Since 0.1.2, see [Fluids](#fluids).
 - A saw cutting down a tree and a deployer working on a block in the world don't count. A saw or deployer working on an item does.
 - Applying an item to a block by hand doesn't count, because that isn't a machine.
 - If the addon is missing on the server, quests with these objectives are skipped with a message in the log, and the other quests load normally.

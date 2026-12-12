@@ -87,6 +87,30 @@ The second argument, the kind, is what makes `distinct` work: it names the item,
 
 Accepted quests, team quests, completion messages and rewards are all handled for you.
 
+## count_earlier for your goal
+
+*Since 0.7.1.* A quest with `"count_earlier": true` counts what the player did before taking it. For your goal, JustQuests has to ask you, because only your addon knows where to look, usually a statistic of the game:
+
+```java
+@Override
+public boolean countsEarlier() {
+    return true;
+}
+
+@Override
+public Map<String, Integer> earlier(ServerPlayer player) {
+    // kind -> how often, with the same kinds that you give to advance(...)
+    Map<String, Integer> out = new HashMap<>();
+    for (Item item : item.items()) {
+        int times = player.getStats().getValue(Stats.ITEM_CRAFTED.get(item));
+        if (times > 0) out.put(QuestProgressService.kind(new ItemStack(item)), times);
+    }
+    return out;
+}
+```
+
+JustQuests then counts it once, when the quest is accepted, and the quest book shows the numbers while the quest is still locked. With `distinct`, each kind counts once. Without these two methods the goal starts at zero, as before.
+
 ## Dependencies
 
 Require JustQuests 0.4.6 or newer on both sides. On NeoForge, in `neoforge.mods.toml`:

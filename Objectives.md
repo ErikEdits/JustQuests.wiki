@@ -10,7 +10,7 @@ An objective is one goal of a quest. A quest lists them under `objectives`.
 | `justquests:have_item` | `item`, `count` | has that many in the inventory at once, wherever they came from |
 | `justquests:craft_item` | `item`, `count` | crafts it (crafting table, inventory, stonecutter, smithing table, loom or cartography table) |
 | `justquests:smelt_item` | `item`, `count` | takes it out of a furnace |
-| `justquests:consume_item` | `item`, `count` | eats or drinks it |
+| `justquests:consume_item` | `item` (optional), `count` | eats or drinks it; without `item` anything eaten or drunk counts (0.7.1) |
 | `justquests:enchant_item` | `item` (optional), `count`, `via` (optional) | enchants an item at an enchanting table; with `via` also at an anvil, see [below](#anvil-and-grindstone) |
 | `justquests:anvil_item` | `item` (optional), `with` (optional), `count` | takes a result out of an anvil: enchanting with a book, combining, repairing or renaming |
 | `justquests:grindstone_item` | `item` (optional), `disenchant` (optional), `count` | takes a result out of a grindstone |
@@ -218,4 +218,10 @@ With `"distinct": true`, an objective with `item`, `block` or `entity` counts ea
 
 ```json
 { "type": "justquests:consume_item", "item": "#c:foods", "count": 10, "distinct": true }
+```
+
+Without `item` (since 0.7.1), every food and drink counts, from any mod, potions and milk too. This one needs 10 different ones:
+
+```json
+{ "type": "justquests:consume_item", "count": 10, "distinct": true }
 ```
