@@ -5,7 +5,7 @@ With LuckPerms or another permission mod, every command has a node.
 | Node | Default without a permission mod |
 |---|---|
 | `justquests.command.<name>`: `list`, `categories`, `stats`, `leaderboard`, `progress`, `accept`, `abandon`, `claim`, `submit`, `team`, `discord` | everyone |
-| `justquests.admin.<name>`: `reload`, `reroll`, `mainquests`, `difficulty`, `generator`, `test`, `admin`, `discord` (`/quest discord setup`) | operators (level 2) |
+| `justquests.admin.<name>`: `reload`, `check`, `reroll`, `mainquests`, `difficulty`, `generator`, `test`, `admin`, `discord` (`/quest discord setup`) | operators (level 2) |
 | The `permission` of a quest, for example `myserver.vip` | operators (level 2) |
 
 `justquests.admin.*` gives all operator commands.

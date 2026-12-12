@@ -4,8 +4,13 @@
 
 `/quest test` checks the mod and writes a report to `justquests-diagnostics.log`. Add that file when you ask for help on [Discord](https://discord.gg/cMTGE9QCja) or in the [issue tracker](https://github.com/ErikEdits/JustQuests/issues).
 
+## Quest check
+
+*Since 0.7.2.* `/quest check` lists the problems the mod found in the quest files since they were last read: a file that is no JSON, a quest that could not be loaded, an unknown field, a `requires` naming no quest, an unknown item, a category of `categories.json` that no quest uses, and more. They are in the server log too. Operators get one line in the chat when they join and when a `/reload` or a saved quest file brings new problems, with a **[Show]** button. On the server plugin the problems are in the server log only.
+
 ## My quest doesn't show up
 
+- **Run `/quest check`** (since 0.7.2): it names most of the reasons below.
 - **Is the JSON valid?** A quest with an error is skipped, and the server log says why. Look for `Custom quest <id> failed` or `Quest <id> could not be loaded` (before 0.7.1: `Custom quest <id> invalid` or `Failed to parse quest`). A quest that `a part of it could not be read` is loaded without that part.
 - **Does the key start with `_`?** In `custom-quests.json`, those are the examples and don't count as quests.
 - **Is it in the right folder?** A datapack quest belongs in `data/<namespace>/justquests/quests/<id>.json`.

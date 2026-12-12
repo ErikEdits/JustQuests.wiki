@@ -125,6 +125,31 @@ The same works for keys like `"mining/iron"` in `custom-quests.json`, and for su
 
 A resource pack can translate a category with the key `justquests.category.mining`.
 
+## Category icons, names and order
+
+*Since 0.7.2, in the mod and the plugin.*
+
+A pack can give its categories an item as icon, a name and a place in the book, without a resource pack. In a datapack this is the file `data/<namespace>/justquests/categories.json`; in `custom-quests.json` and the files of the quests folder it is a `"categories"` section next to the quests:
+
+```json
+{
+  "technology": {
+    "icon": "minecraft:redstone",
+    "name": { "en_us": "Technology", "de_de": "Technik" },
+    "sort": 1
+  },
+  "mining": { "icon": "minecraft:iron_pickaxe", "sort": 2 }
+}
+```
+
+| Field | What it does |
+|---|---|
+| `icon` | An item, shown for the category in the book's headers and on the statistics page. A resource pack's picture `icons/categories/<id>.png` still comes first. On the plugin it is the item in the menu. |
+| `name` | The shown name: one text, or one per language like a quest's `title` (the player's language, else `en_us`). Without it the book uses the translation key `justquests.category.<id>`, then the id ("mob_drops" is "Mob drops"). |
+| `sort` | Lower numbers come first in the book, the plugin's menu and the chat lists. Categories without `sort` count as 0 and go by their id. |
+
+Every field is optional. When several files describe the same category, the custom files win over the datapacks, field by field. `/quest check` names a category that no quest uses (with the one probably meant), an `icon` that is no item and a `sort` that is no number.
+
 ## The quests folder
 
 *Since 0.6.0, in the mod and the plugin.*

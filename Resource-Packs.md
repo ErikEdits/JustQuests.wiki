@@ -132,7 +132,7 @@ The name is `buttons/<button>_<state>.png`:
 
 All icons are 16×16.
 
-- `icons/categories/<id>.png`: an icon for any category, also the ones from datapacks. Without one, the built-in categories use their own icon and the others `custom.png`.
+- `icons/categories/<id>.png`: an icon for any category, also the ones from datapacks. Without one, a category uses the item its pack gives it in `categories.json` (since 0.7.2, see [Writing Quests](Writing-Quests#category-icons-names-and-order)), the built-in categories their own icon and the others `custom.png`.
 - `icons/quests/<namespace>/<path>.png`: a picture for a quest instead of its item, in the book, the tracker and the popups.
 - `icons/glyphs/`: `check`, `lock`, `clock`, `repeat`, `star`, `exclamation`, `gift` and `pin`.
 

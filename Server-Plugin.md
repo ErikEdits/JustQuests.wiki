@@ -98,7 +98,7 @@ In `plugins/JustQuests/`:
 |---|---|
 | `config.yml` | The settings, with the same names as the mod's `settings.json`, plus the quest book and boss bar options |
 | `custom-quests.json` | Your own quests in the mod's format. Reloads by itself when saved. |
-| `quests/` | More quest files, any names, sub-folders too. A file that is one quest gets its path as id (`quests/mining/iron.json` becomes `justquests:mining/iron`, the folder is the category); any other file holds many quests like `custom-quests.json`. See [Writing Quests](Writing-Quests#the-quests-folder). |
+| `quests/` | More quest files, any names, sub-folders too. A file that is one quest gets its path as id (`quests/mining/iron.json` becomes `justquests:mining/iron`, the folder is the category); any other file holds many quests like `custom-quests.json`. See [Writing Quests](Writing-Quests#the-quests-folder). Since 0.7.2 their `"categories"` section (and a datapack's `categories.json`) gives the categories an item, a name and an order in the menu, see [Writing Quests](Writing-Quests#category-icons-names-and-order). |
 | `players/<uuid>.json` | Each player's progress |
 | `generator/` | The generator's state: board, personal and weekly quests, server goal |
 
