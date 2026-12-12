@@ -2,7 +2,7 @@
 
 The **JustQuests Create Addon** adds quest goals for [Create](https://modrinth.com/mod/create)'s machines. A goal only counts what that machine really makes, and the quest book says so in plain words, such as "0/16 Press Iron Sheet". It is a separate download, so JustQuests stays small for everyone who doesn't play with Create.
 
-**Download:** [GitHub release](https://github.com/ErikEdits/JustQuests/releases/tag/create-addon-0.1.0). The Modrinth page follows after its review.
+**Download:** [GitHub release](https://github.com/ErikEdits/JustQuests/releases/tag/create-addon-0.1.2). The Modrinth page follows after its review.
 
 ## What it needs
 
