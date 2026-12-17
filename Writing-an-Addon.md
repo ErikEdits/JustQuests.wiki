@@ -126,6 +126,9 @@ side="BOTH"
 
 JustQuests only needs to be on the compile classpath, not inside your jar.
 
+Give only a lowest version, no upper limit: after 0.7.4 the numbers lost their leading 0 and went on with 7.5.0, so a
+range like `[0.4.6,0.8)` would shut out every newer JustQuests.
+
 ## If your addon is missing
 
 - **On the server:** quests that use your objective are skipped, with a message in the log.
